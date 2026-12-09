@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm | POPPOP</title>
+  <link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"><link rel="stylesheet" href="css/site.css">
+  </head>
+<body class="poppop-page">
+  <div id="pp-header"></div>
+
+  <section class="page-hero detail-hero">
+    <div class="eyebrow">POPPOP COLLECTION</div>
+    <h1>Chi tiết sản phẩm</h1>
+    <p>Khám phá thiết kế, chất liệu và phong cách phù hợp với bạn.</p>
+  </section>
+
+  <main class="wrap">
+    <div class="detail-layout">
+      <section class="detail-gallery">
+        <div class="detail-main-image"><img src="images/full_set__2__1ad21086311a49fc98d9c533d4d944fc_grande.webp" alt="Hình ảnh sản phẩm" id="hinh"></div>
+        <div class="detail-thumbnails">
+          <div class="frame"><img src="images/ao_tay_dai_den_dt2_a8b1db91ef16448692ab9a0d606a86fa_grande.webp" alt="Ảnh sản phẩm phụ" id="hinh1"></div>
+          <div class="frame"><img src="images/hoodie-zip-leopard-black.webp" alt="Ảnh sản phẩm phụ"></div>
+          <div class="frame"><img src="images/banner-collection.webp" alt="Ảnh sản phẩm phụ"></div>
+        </div>
+      </section>
+      <section class="detail-info">
+        <div class="eyebrow">DESIGNED FOR EVERYDAY</div>
+        <div class="row" id="ten"><h1 id="tensp">Sản phẩm POPPOP</h1></div>
+        <div class="detail-price row"><h2 id="gia"></h2></div>
+        <p class="detail-description">Thiết kế mang tinh thần streetwear hiện đại, dễ phối cùng những món đồ thường ngày. Chọn kích cỡ phù hợp và hoàn thiện phong cách của riêng bạn.</p>
+        <div class="detail-option-label">CHỌN KÍCH CỠ</div>
+        <div class="detail-sizes row">
+          <div class="c"><p>S</p></div><div class="c"><p>M</p></div><div class="c"><p>L</p></div>
+        </div>
+        <div class="detail-actions">
+          <div class="qt detail-qty">
+            <button type="button" id="m" aria-label="Giảm số lượng">−</button>
+            <span id="n">1</span>
+            <button type="button" id="p" aria-label="Tăng số lượng">+</button>
+          </div>
+          <button type="button" class="btn-buy" id="addBtn">
+            <i class="fa-solid fa-bag-shopping"></i> Thêm vào giỏ
+          </button>
+          <a class="btn-detail" href="san-pham.html">Quay lại sản phẩm</a>
+        </div>
+        <div class="detail-perks"><p><i class="fa-solid fa-box"></i> Đóng gói cẩn thận</p><p><i class="fa-solid fa-shirt"></i> Phong cách POPPOP</p><p><i class="fa-solid fa-heart"></i> Dành cho chất riêng của bạn</p></div>
+      </section>
+    </div>
+
+    <section class="related-section">
+      <div class="section-head"><div class="eyebrow">YOU MAY ALSO LIKE</div><h2>Sản phẩm tương tự</h2><p>Thêm lựa chọn để hoàn thiện outfit của bạn.</p></div>
+      <div id="sptt" class="row related-products"></div>
+    </section>
+  </main>
+
+  <div id="pp-footer"></div>
+<script src="js/code.js"></script><script src="js/site.js"></script>
+<script>
+const item=ds.find(a=>a.id===Number(new URLSearchParams(location.search).get("id")))||ds[0];
+$("#hinh").src="images/"+item.hinh;$("#tensp").textContent=item.ten;$("#gia").textContent=fmt(item.gia);document.title=item.ten+" | POPPOP";
+$$(".detail-thumbnails img").forEach(t=>t.addEventListener("click",()=>{$("#hinh").src=t.src}));
+$("#hinh1").src="images/"+item.hinh;
+let sz="M",q=1;const sizes=$$(".detail-sizes .c");
+const pick=c=>{sizes.forEach(x=>x.style.cssText="");c.style.cssText="background:var(--ink);color:#fff";sz=c.textContent.trim()};sizes.forEach(c=>c.addEventListener("click",()=>pick(c)));pick(sizes[1]);
+$("#m").onclick=()=>$("#n").textContent=q=Math.max(1,q-1);$("#p").onclick=()=>$("#n").textContent=++q;
+$("#addBtn").onclick=()=>PP.add(item.id,q,sz);
+$("#sptt").className="grid";$("#sptt").innerHTML=ds.filter(p=>p.loai===item.loai&&p.id!==item.id).slice(0,4).map(PP.card).join("");
+</script>
+</body>
+</html>

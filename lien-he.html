@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Liên hệ | POPPOP</title>
+    <link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"><link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <div id="pp-header"></div>
+
+    <section class="page-hero">
+        <div class="eyebrow">GET IN TOUCH</div>
+        <h1>Liên hệ với chúng tôi</h1>
+        <p>Bạn cần tư vấn size, kiểm tra đơn hàng hay muốn hợp tác? Hãy để lại lời nhắn, POPPOP sẽ phản hồi sớm nhất có thể.</p>
+    </section>
+
+    <main class="wrap">
+        <div class="contact-layout">
+            <section class="contact-info" aria-label="Thông tin liên hệ">
+                <div class="contact-card">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <div>
+                        <h3>Hotline</h3>
+                        <p><a href="tel:0961300246">0961 300 246</a><br><a href="tel:0964001080">0964 001 080</a></p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h3>Địa chỉ cửa hàng</h3>
+                        <p><b>Cơ sở chính:</b> 215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh</p>
+                        <p><b>Cơ sở 2:</b> 7/10 ấp 1, Xã Nhà Bè, Thành phố Hồ Chí Minh</p>
+                        <p><b>Cơ sở liên kết:</b> Số 45 Đường D10, Phường Thủ Dầu Một, TP. Hồ Chí Minh</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <div>
+                        <h3>Kết nối với POPPOP</h3>
+                        <div class="contact-social">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Tiktok"><i class="fa-brands fa-tiktok"></i></a>
+                            <a href="#" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-form-wrap" aria-label="Gửi lời nhắn">
+                <div class="eyebrow">SEND A MESSAGE</div>
+                <h2>Gửi lời nhắn cho chúng tôi</h2>
+                <form id="contactForm" class="cf" novalidate>
+                    <div class="cf-row">
+                        <div class="cf-field">
+                            <label for="cName">Họ và tên *</label>
+                            <input id="cName" name="name" autocomplete="name" placeholder="Nguyễn Văn A">
+                            <small class="cf-err" id="eName"></small>
+                        </div>
+                        <div class="cf-field">
+                            <label for="cPhone">Số điện thoại *</label>
+                            <input id="cPhone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="0912345678">
+                            <small class="cf-err" id="ePhone"></small>
+                        </div>
+                    </div>
+                    <div class="cf-field">
+                        <label for="cMail">Email *</label>
+                        <input id="cMail" name="email" type="email" autocomplete="email" placeholder="ban@email.com">
+                        <small class="cf-err" id="eMail"></small>
+                    </div>
+                    <div class="cf-field">
+                        <label for="cTopic">Chủ đề</label>
+                        <select id="cTopic" name="topic">
+                            <option>Tư vấn sản phẩm / size</option>
+                            <option>Đơn hàng &amp; vận chuyển</option>
+                            <option>Đổi trả &amp; bảo hành</option>
+                            <option>Hợp tác &amp; truyền thông</option>
+                            <option>Khác</option>
+                        </select>
+                    </div>
+                    <div class="cf-field">
+                        <label for="cMsg">Nội dung *</label>
+                        <textarea id="cMsg" name="message" rows="5" placeholder="Bạn cần POPPOP hỗ trợ điều gì?"></textarea>
+                        <small class="cf-err" id="eMsg"></small>
+                    </div>
+                    <button type="submit" class="btn-buy cf-submit"><i class="fa-solid fa-paper-plane"></i> Gửi lời nhắn</button>
+                    <p class="cf-ok" id="cfOk" role="status" hidden></p>
+                </form>
+            </section>
+        </div>
+
+        <section class="contact-map" id="cuahang">
+            <div class="section-head">
+                <div class="eyebrow">FIND US</div>
+                <h2>Hệ thống cơ sở</h2>
+            </div>
+            <div class="stt" id="stt"></div>
+            <div class="stb"><div id="sti"></div><iframe id="stm" title="Bản đồ cửa hàng" loading="lazy"></iframe></div>
+        </section>
+    </main>
+
+    <div id="pp-footer"></div>
+<script src="js/code.js"></script><script src="js/site.js"></script>
+<script>
+/* ---- Form liên hệ (lưu localStorage 'pp_contacts', chưa có máy chủ) ---- */
+const F=$('#contactForm'),setErr=(id,m)=>{$('#'+id).textContent=m;return !m};
+F.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#cName').value.trim(),phone=$('#cPhone').value.trim(),mail=$('#cMail').value.trim(),msg=$('#cMsg').value.trim();
+  const ok=[
+    setErr('eName',name.length<2?'Vui lòng nhập họ và tên.':''),
+    setErr('ePhone',/^[0-9]{10,11}$/.test(phone)?'':'Số điện thoại phải gồm 10 hoặc 11 chữ số.'),
+    setErr('eMail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)?'':'Email chưa đúng định dạng.'),
+    setErr('eMsg',msg.length<10?'Nội dung cần ít nhất 10 ký tự.':'')
+  ].every(Boolean);
+  if(!ok){const f=$('.cf-err:not(:empty)');f&&f.previousElementSibling.focus();return}
+  try{const l=JSON.parse(localStorage.pp_contacts||'[]');l.push({name,phone,mail,topic:$('#cTopic').value,msg,time:new Date().toISOString()});localStorage.pp_contacts=JSON.stringify(l)}catch(x){}
+  const o=$('#cfOk');o.textContent='Cảm ơn '+name+'! POPPOP đã nhận được lời nhắn và sẽ liên hệ với bạn sớm.';o.hidden=false;
+  PP.toast('Đã gửi lời nhắn');F.reset();
+});
+F.addEventListener('input',e=>{const s=e.target.parentElement.querySelector('.cf-err');if(s)s.textContent=''});
+
+/* ---- Bản đồ các cơ sở ---- */
+const ST=[['Cơ sở chính','215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh'],['Cơ sở 2','7/10 ấp 1, Xã Nhà Bè, Thành phố Hồ Chí Minh'],['Cơ sở liên kết','Số 45 Đường D10, Phường Thủ Dầu Một, TP. Hồ Chí Minh']];
+const showSt=k=>{const s=ST[k];[...stt.children].forEach((b,j)=>b.classList.toggle('on',j==k));sti.innerHTML='<h3 style="font-family:Playfair Display,serif">'+s[0].toUpperCase()+'</h3><p><b>POPPOP Store</b></p><p><b>Địa chỉ</b><br>'+s[1]+'</p><p><b>Hotline</b><br><a href="tel:0961300246">0961300246</a> – <a href="tel:0964001080">0964001080</a></p>';stm.src='https://www.google.com/maps?q='+encodeURIComponent(s[1])+'&output=embed'};
+stt.innerHTML=ST.map((s,k)=>'<button data-s="'+k+'">'+s[0]+'</button>').join('');stt.onclick=e=>{if(e.target.dataset.s)showSt(+e.target.dataset.s)};showSt(0);
+</script>
+</body>
+</html>

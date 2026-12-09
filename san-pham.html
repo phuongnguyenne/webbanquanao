@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"><link rel="stylesheet" href="css/site.css"><title>Sản phẩm | POPPOP</title></head><body>
+<div id="pp-header"></div>
+<main class="wrp"><section class="sec"><div class="sh"><h2 id="ttl">Tất cả sản phẩm</h2><select id="so" style="padding:9px;border:1px solid var(--line)"><option value="">Mặc định</option><option value="a">Giá tăng dần</option><option value="d">Giá giảm dần</option></select></div><div class="chips" id="chips"></div><p id="kq" style="color:var(--mu);font-size:13px"></p><div class="grid" id="all"></div></section></main>
+<div id="pp-footer"></div>
+<script src="js/code.js"></script><script src="js/site.js"></script>
+<script>
+const P=new URLSearchParams(location.search);let L=P.get('loai')||'',Q=P.get('q')||'';
+const draw=()=>{let l=ds.filter(p=>(!L||p.loai==L)&&(!Q||p.ten.toLowerCase().includes(Q.toLowerCase())));if(so.value)l.sort((a,b)=>so.value=='a'?a.gia-b.gia:b.gia-a.gia);
+chips.innerHTML=[['','Tất cả'],...Object.entries(LOAI)].map(([k,v])=>'<button class="'+(k==L?'on':'')+'" data-l="'+k+'">'+v+'</button>').join('');
+kq.textContent=(Q?'Kết quả cho "'+Q+'": ':'')+l.length+' sản phẩm';all.innerHTML=l.map(PP.card).join('')||'<p>Không tìm thấy sản phẩm phù hợp.</p>'};
+chips.onclick=e=>{if(e.target.dataset.l!==undefined){L=e.target.dataset.l;draw()}};so.onchange=draw;draw();
+</script></body></html>

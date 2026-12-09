@@ -1,0 +1,115 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Giỏ hàng | POPPOP</title>
+
+
+  <link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"><link rel="stylesheet" href="css/site.css">
+
+
+  </head>
+
+<body class="poppop-page cart-page">
+
+  
+  <div id="pp-header"></div>
+
+ 
+  <section class="page-hero cart-hero">
+    <div class="eyebrow">YOUR SELECTION</div>
+    <h1>Giỏ hàng của bạn</h1>
+    <p>
+      Kiểm tra những món đồ bạn đã chọn
+      trước khi tiếp tục mua sắm.
+    </p>
+  </section>
+
+
+  <main class="wrap cart-wrap">
+
+  
+    <div class="cart-heading">
+      <div>
+        <div class="eyebrow">SHOPPING BAG</div>
+        <h2>Thông tin giỏ hàng</h2>
+      </div>
+
+      <a href="san-pham.html" class="continue-shopping">
+        <i class="fa-solid fa-arrow-left"></i>
+        Tiếp tục mua sắm
+      </a>
+    </div>
+
+ 
+    <div class="cart-table-shell">
+      <table class="cart-table" id="ct">
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Sản phẩm</th>
+            <th>Hình ảnh</th>
+            <th>Số lượng</th>
+            <th>Đơn giá</th>
+            <th>Thành tiền</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+
+      
+        <tbody id="addCart"></tbody>
+
+    
+        <tfoot>
+          <tr>
+            <td colspan="5" class="total-label">
+              Tổng thành tiền
+            </td>
+
+            <td id="tongtien" class="total-value">
+              
+            </td>
+
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+ 
+    <div class="cart-bottom-note">
+      <i class="fa-solid fa-truck-fast"></i>
+      <span>
+        Hãy kiểm tra kỹ sản phẩm và số lượng
+        trước khi hoàn tất đơn hàng.
+      </span>
+    </div>
+
+ 
+    <section class="cart-recommendations">
+      <div class="section-head">
+        <div class="eyebrow">KEEP EXPLORING</div>
+        <h2>Có thể bạn cũng thích</h2>
+        <p>
+          Khám phá thêm các thiết kế POPPOP
+          được yêu thích.
+        </p>
+      </div>
+
+
+      <div class="grid" id="productAll">
+
+        
+      </div>
+    </section>
+
+  </main>
+
+  <div id="pp-footer"></div>
+
+<script src="js/code.js"></script><script src="js/site.js"></script><script src="js/cart.js"></script>
+</body>
+</html>

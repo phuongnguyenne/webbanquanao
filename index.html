@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"><link rel="stylesheet" href="css/site.css"><title>Poppop – Thời trang & Phụ kiện</title></head><body>
+<div id="pp-header"></div>
+<section class="hero" id="hero"><div class="sl" id="sl"></div><button class="ar pv" aria-label="Trước"><i class="fa-solid fa-angle-left"></i></button><button class="ar nx" aria-label="Sau"><i class="fa-solid fa-angle-right"></i></button><div class="dots" id="dots"></div></section>
+<main class="wrp">
+<section class="sec"><div class="sh"><h2>Best Seller</h2><div class="cn"><button id="cp" aria-label="Trước"><i class="fa-solid fa-angle-left"></i></button><button id="cx" aria-label="Sau"><i class="fa-solid fa-angle-right"></i></button></div></div><div class="car" id="bs"></div></section>
+<section class="tiles"><a class="tile" href="san-pham.html?loai=outerwear"><img src="images/hoodie-zip-leopard-black.webp" alt="Outerwear"><span>Outerwear / Hoodie Zip →</span></a><a class="tile" href="san-pham.html?loai=blind-box"><img src="images/full_set_d44adcf52293459fbd4a5746b6f336b1_grande.webp" alt="Blindbox" style="object-position:center 30%"><span>Blindbox →</span></a></section>
+<section class="sec"><div class="sh"><h2>All Products</h2><a class="btn o" href="san-pham.html" style="width:auto;margin:0">Xem tất cả</a></div><div class="grid" id="all"></div></section>
+<section class="sec" id="cuahang"><div class="sh"><h2>Hệ thống cơ sở</h2></div><div class="stt" id="stt"></div><div class="stb"><div id="sti"></div><iframe id="stm" title="Bản đồ" loading="lazy"></iframe></div></section>
+</main>
+<div id="pp-footer"></div>
+<script src="js/code.js"></script><script src="js/site.js"></script>
+<script>
+const B=['banner_desktop-_1920___720_px-_copy_3_884c06091927479d92871004c8c85d8f.webp','banner_desktop-_1920___720_px-_copy_2_addc58b9accc4d8d8b604baf4dfb80a3.webp','banner-collection.webp','09pp_banner_desktop-_1920___720_px-_2b8cc5f1723e49afa21e0c062c61dd67.webp'];
+let i=0,tm;const go=n=>{i=(n+B.length)%B.length;sl.style.transform='translateX(-'+i*100+'%)';[...dots.children].forEach((d,k)=>d.classList.toggle('on',k==i))},auto=()=>{clearInterval(tm);tm=setInterval(()=>go(i+1),5000)};
+sl.innerHTML=B.map(b=>'<a href="san-pham.html"><img src="images/'+b+'" alt="POPPOP Collection"></a>').join('');dots.innerHTML=B.map((_,k)=>'<i data-k="'+k+'"></i>').join('');
+$('.pv').onclick=()=>{go(i-1);auto()};$('.nx').onclick=()=>{go(i+1);auto()};dots.onclick=e=>{if(e.target.dataset.k){go(+e.target.dataset.k);auto()}};
+let x0;hero.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});hero.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){go(i+(d<0?1:-1));auto()}});go(0);auto();
+bs.innerHTML=ds.slice(0,8).map(PP.card).join('');all.innerHTML=ds.slice(0,8).map(PP.card).join('');
+cp.onclick=()=>bs.scrollBy({left:-bs.clientWidth*.9,behavior:'smooth'});cx.onclick=()=>bs.scrollBy({left:bs.clientWidth*.9,behavior:'smooth'});
+const ST=[['Cơ sở chính','215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh'],['Cơ sở 2','7/10 ấp 1, Xã Nhà Bè, Thành phố Hồ Chí Minh'],['Cơ sở liên kết','Số 45 Đường D10, Phường Thủ Dầu Một, TP. Hồ Chí Minh']];
+const showSt=k=>{const s=ST[k];[...stt.children].forEach((b,j)=>b.classList.toggle('on',j==k));sti.innerHTML='<h3 style="font-family:Playfair Display,serif">'+s[0].toUpperCase()+'</h3><p><b>POPPOP Store</b></p><p><b>Địa chỉ</b><br>'+s[1]+'</p><p><b>Hotline</b><br><a href="tel:0961300246">0961300246</a> – <a href="tel:0964001080">0964001080</a></p>';stm.src='https://www.google.com/maps?q='+encodeURIComponent(s[1])+'&output=embed'};
+stt.innerHTML=ST.map((s,k)=>'<button data-s="'+k+'">'+s[0]+'</button>').join('');stt.onclick=e=>{if(e.target.dataset.s)showSt(+e.target.dataset.s)};showSt(0);
+</script></body></html>
